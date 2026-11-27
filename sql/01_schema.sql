@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS matricula CASCADE;
+DROP TABLE IF EXISTS aluno CASCADE;
+DROP TABLE IF EXISTS curso CASCADE;
+DROP TABLE IF EXISTS cidade CASCADE;
+
+CREATE TABLE cidade (
+    id_cidade INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE curso (
+    id_curso INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sigla VARCHAR(10) NOT NULL UNIQUE,
+    nome VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE aluno (
+    id_aluno INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    telefone VARCHAR(20),
+    id_cidade INT NOT NULL,
+    CONSTRAINT fk_aluno_cidade FOREIGN KEY (id_cidade) REFERENCES cidade(id_cidade)
+);
+
+CREATE TABLE matricula (
+    id_aluno INT NOT NULL,
+    id_curso INT NOT NULL,
+    data_matricula DATE NOT NULL DEFAULT CURRENT_DATE,
+    PRIMARY KEY (id_aluno, id_curso),
+    CONSTRAINT fk_matricula_aluno FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno) ON DELETE CASCADE,
+    CONSTRAINT fk_matricula_curso FOREIGN KEY (id_curso) REFERENCES curso(id_curso) ON DELETE CASCADE
+);
